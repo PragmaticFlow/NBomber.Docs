@@ -4,7 +4,11 @@ title: HttpClient
 sidebar_position: 1
 ---
 
+import NBomberHttpImage from './img/nbomber-http.jpg';
+
 To work with HTTP, NBomber provides [NBomber.Http](https://github.com/PragmaticFlow/NBomber.Http) plugin for the native .NET [HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient). This plugin offers useful extensions that simplify creating and sending requests, receiving responses, and tracking data transfer and status codes.
+
+<center><img src={NBomberHttpImage} width="100%" /></center>
 
 :::info
 You can find the [source code here](https://github.com/PragmaticFlow/NBomber.Http).

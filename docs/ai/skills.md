@@ -6,8 +6,11 @@ sidebar_position: 1
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import TitleImage from './img/nbomber-ai-skills.jpg';
 
 [NBomber AI Skills](https://github.com/PragmaticFlow/NBomber.AI.Skills) are [Agent Skills](https://agentskills.io) for NBomber. They give your AI coding agent the NBomber knowledge that it needs to write correct load tests, and to review the tests that you already have.
+
+<center><img src={TitleImage} width="100%" /></center>
 
 The skills use the open `SKILL.md` format. They work with any AI coding agent that supports Agent Skills, for example Claude Code, Codex, Cursor or GitHub Copilot.
 
