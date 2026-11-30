@@ -5,11 +5,13 @@ tags: [nbomber, load-testing, ai]
 
 import TitleImage from './img/nbomber-ai-skills/nbomber-ai-skills.jpg'
 
-Many developers now write code together with an AI coding agent. An agent can write an NBomber test in seconds. But a load test that compiles is not always a load test that produces the right load and measures the right thing.
+AI coding agents are getting pretty good at writing code. Give one a task, and it can produce an NBomber scenario in seconds.
+
+But there's a catch: a load test that compiles isn't necessarily a good load test. It might create the wrong traffic, hide performance bottlenecks, or measure something that doesn't reflect how your application behaves under real load.
 
 <center><img src={TitleImage} width="100%" /></center>
 
-To fix this, we created [NBomber AI Skills](https://github.com/PragmaticFlow/NBomber.AI.Skills): a set of [Agent Skills](https://agentskills.io) that give your AI agent the NBomber knowledge it needs to write correct load tests and to review the tests that you already have. The skills use the open `SKILL.md` format, so they work with any AI coding agent that supports Agent Skills, such as Claude Code, Codex, Cursor, or GitHub Copilot.
+That's why we built [NBomber AI Skills](https://github.com/PragmaticFlow/NBomber.AI.Skills). They give coding agents the NBomber-specific knowledge they need to write better load tests and, just as importantly, catch problems in tests you've already written.
 
 In this post, we show how to install the skills and how to use them.
 
@@ -17,16 +19,20 @@ In this post, we show how to install the skills and how to use them.
 
 ## What is an Agent Skill?
 
-An Agent Skill is a reusable, structured package of instructions, workflows, and optional scripts that teaches an AI agent how to perform a specific task reliably. The agent reads the short description of each installed skill. When your request matches a skill, the agent loads the full instructions and follows them to write, fix, or improve your load test. Skills can also help you migrate to a newer API version or adopt recently released features.
+Think of an Agent Skill as a set of instructions that gives an AI coding agent expertise in a particular area.
 
-You don't need to learn new commands. You ask in your own words, for example "review my NBomber test", and the agent uses the right skill.
+Without a skill, an agent has to rely on what it already knows about NBomber. That knowledge might be incomplete, outdated, or simply not specific enough for the task.
+
+With NBomber AI Skills installed, the agent can look up the relevant instructions when it needs them. For example, when you ask it to review a load test, it can check the scenario against NBomber-specific rules and suggest improvements.
+
+You don't need to learn a new command or change how you work. Just ask the agent to do something, as you normally would.
 
 ## Available skills
 
 | Skill | What it does |
 |---|---|
-| <span style={{whiteSpace: 'nowrap'}}>[**nb-core**](https://github.com/PragmaticFlow/NBomber.AI.Skills/blob/dev/skills/nb-core/SKILL.md)</span> | Writes and reviews any NBomber test, for any protocol. It checks the basic setup: GC settings, warm-up, etc. |
-| <span style={{whiteSpace: 'nowrap'}}>[**nb-http**](https://github.com/PragmaticFlow/NBomber.AI.Skills/blob/dev/skills/nb-http/SKILL.md)</span> | Writes and reviews NBomber HTTP scenarios and checks them against common HTTP patterns. |
+| <span style={{whiteSpace: 'nowrap'}}>[**nb-core**](https://github.com/PragmaticFlow/NBomber.AI.Skills/blob/dev/skills/nb-core/SKILL.md)</span> | Covers the fundamentals of NBomber tests, regardless of protocol. Checks things like GC configuration, warm-up periods, scenario structure, and other load-testing essentials. |
+| <span style={{whiteSpace: 'nowrap'}}>[**nb-http**](https://github.com/PragmaticFlow/NBomber.AI.Skills/blob/dev/skills/nb-http/SKILL.md)</span> | Focuses on HTTP-specific scenarios. Checks HttpClient usage, request construction, JSON serialization, headers, connection reuse, and other HTTP-related pitfalls. |
 
 ## Getting started
 
@@ -39,7 +45,7 @@ Prerequisites
 
 ### Step 1: Install the skills
 
-Each agent reads skills from its own `skills` folder. The easiest way to put them there is to use the [skills.sh](https://skills.sh) CLI. Run this command **from the root folder of your project** (the folder you open your agent in):
+Each coding agent looks for `skills` in its own skills directory. Instead of copying files manually, you can use the [skills.sh](https://skills.sh) CLI to install them. Run this command **from the root folder of your project** (the folder you open your agent in):
 
 ```bash
 npx skills add PragmaticFlow/NBomber.AI.Skills
@@ -55,7 +61,7 @@ You can also install the skills by hand. Clone the [NBomber.AI.Skills](https://g
 
 ### Step 2: Check the install
 
-Start a new agent session (or restart the agent) so that it finds the new skills. Then ask the agent which skills it has. It should list `nb-core` and `nb-http`. In Claude Code, you can also type `/` and find them in the list.
+Once installation is complete, restart your coding agent. It needs a fresh session to discover the newly installed skills.Then ask the agent which skills it has. It should list `nb-core` and `nb-http`. In Claude Code, you can also type `/` and find them in the list.
 
 ### Step 3: Ask in your own words
 
@@ -69,7 +75,11 @@ In agents that support slash commands, such as Claude Code, you can also start a
 
 ## Write a new test
 
-Let's ask the agent for a new test:
+Let's see what this looks like in practice.
+
+Suppose you're testing an API that requires authentication. You want each virtual user to log in first, obtain a JWT token, and then use that token to request their profile.
+
+A simple request to an AI agent would be:
 
 > write an NBomber scenario that logs in and then gets the user profile
 
@@ -126,7 +136,11 @@ var scenario = Scenario.Create("user_profile", async context =>
 
 ## Review an existing test
 
-The skills are also useful for the tests that you already have. Ask:
+Writing a new test is only half the story. What if you already have a load test that works, but you're not sure whether it's configured correctly?
+
+That's another thing NBomber AI Skills can help with.
+
+Let's ask the agent to review an existing test:
 
 > review my NBomber test in LoadTests/Program.cs
 
@@ -155,11 +169,11 @@ nb-http
   ...
 ```
 
-Then you decide which fixes to apply.
+Notice that the agent doesn't just flag problems. It points to the exact file and line, explains why something is wrong, and suggests a concrete fix. You stay in control of the changes and decide which recommendations to apply.
 
 ## Keep the skills up to date
 
-We will keep improving the skills as NBomber evolves. To get the latest versions, use these commands:
+NBomber is evolving, and the skills will evolve with it. We'll keep adding checks and updating the existing instructions as the library changes. To get the latest versions, use these commands:
 
 | Command | What it does |
 |---|---|
